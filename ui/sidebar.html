@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Risk Scorecard</title>
+    <link rel="stylesheet" href="../ui/sidebar.css">
+</head>
+
+<body>
+    <div id="risk-sidebar">
+        <button id="risk-scorecard-close" title="Close">×</button>
+
+        <header class="sidebar-header">
+            <img src="../assets/icon.png" alt="Risk Analyzer" class="sidebar-logo">
+            <h2>Risk Scorecard</h2>
+        </header>
+
+        <section id="risk-summary" class="card">
+            <h3>Change Risk Overview</h3>
+            <div class="summary-item">
+                <span class="label">Overall Risk:</span>
+                <span class="value" id="risk-score">—</span>
+            </div>
+
+            <div class="summary-item">
+                <span class="label">Suspicious Lines:</span>
+                <span class="value" id="suspicious-lines-count">—</span>
+            </div>
+
+            <div class="summary-item">
+                <span class="label">Bug-Prone Functions:</span>
+                <span class="value" id="buggy-functions-count">—</span>
+            </div>
+        </section>
+
+        <section id="suspicious-lines" class="card">
+            <h3>Suspicious Line Changes</h3>
+            <ul id="suspicious-list"></ul>
+        </section>
+
+        <section id="buggy-functions" class="card">
+            <h3>Historically Bug-Prone Functions</h3>
+            <ul id="bug-prone-list"></ul>
+        </section>
+
+        <section id="ai-analysis" class="card">
+            <h3>Gemini AI Review Notes</h3>
+            <div id="ai-loading" class="loading hidden">Analyzing with Gemini…</div>
+            <div id="ai-result"></div>
+        </section>
+
+        <button id="refresh-analysis" class="refresh-btn">Refresh Analysis</button>
+        <a id="settings-link" href="#" style="display: none; text-align: center; margin-top: 12px; color: #4285f4; text-decoration: none; font-size: 14px;">Configure API Key</a>
+
+    </div>
+</body>
+</html>

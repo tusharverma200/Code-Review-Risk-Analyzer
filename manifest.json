@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Code Review Risk Analyzer",
+  "description": "Analyzes GitHub diffs and provides an AI-powered risk scorecard for code review.",
+  "version": "1.0.0",
+
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+
+  "host_permissions": [
+    "*://github.com/*"
+  ],
+
+  "background": {
+    "service_worker": "service/background.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["*://github.com/*"],
+      "js": ["content/injectUI.js"],
+      "css": ["ui/sidebar.css"]
+    }
+  ],
+
+  "options_page": "options/options.html",
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "ui/sidebar.html",
+        "ui/sidebar.js",
+        "ui/sidebar.css",
+        "assets/icon16.png",
+        "assets/icon.png",
+        "content/analyzeDiff.js",
+        "content/diffParsers/githubParser.js",
+        "content/diffParsers/gitlabParser.js",
+        "utils/heuristics.js",
+        "utils/storage.js"
+      ],
+      "matches": ["*://github.com/*"]
+    }
+  ]
+}
